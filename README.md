@@ -8,6 +8,8 @@ supported by the evidence:
 
 Each HaluEval QA record produces two classification examples that share the same evidence and question.
 
+The full write-up, including error analysis and predictions on new inputs, is in [Report.pdf](Report.pdf).
+
 ## Results
 
 All methods use the same grouped split (8,000 / 1,000 / 1,000 QA records → 16,000 / 2,000 / 2,000 examples).
