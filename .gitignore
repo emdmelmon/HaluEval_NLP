@@ -17,4 +17,3 @@ credentials.json
 *.joblib
 /word_overlap_errors.json
 /new_input_results.json
-/HaluEval_NLP/
