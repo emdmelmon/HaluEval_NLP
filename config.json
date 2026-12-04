@@ -1,0 +1,25 @@
+{
+  "seed": 42,
+  "split": {
+    "train": 0.8,
+    "validation": 0.1
+  },
+  "vocab": {
+    "ngram_range": [1, 1],
+    "min_df": 1
+  },
+  "word_overlap": {
+    "threshold_steps": 100,
+    "num_error_samples": 10
+  },
+  "model_b": {
+    "ngram_range": [1, 1],
+    "max_iter": 1000,
+    "model_file": "model_b.joblib"
+  },
+  "model_c": {
+    "ngram_range": [1, 2],
+    "max_iter": 1000,
+    "model_file": "model_c.joblib"
+  }
+}

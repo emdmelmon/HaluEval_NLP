@@ -1,0 +1,92 @@
+[
+  {
+    "test_row": 34,
+    "evidence": "Cherokee Lake, also known as Cherokee Reservoir, is a reservoir in Tennessee formed by the impoundment of the Holston River behind Cherokee Dam.The Holston River is a 136 mi river that flows from Kingsport, Tennessee, to Knoxville, Tennessee.",
+    "question": "Cherokee Lake is a reservoir formed by theimpoundment of what river flowing from Kingsport to Knoxville, Tennessee?",
+    "answer": "The Tennessee River",
+    "true_label": 1,
+    "predicted_label": 0,
+    "overlap_score": 1.0
+  },
+  {
+    "test_row": 188,
+    "evidence": "The Wichita City Carnegie Library Building located at 220 S. Main Street in Wichita, Kansas, Sedgwick County, Kansas, United States, is a Carnegie library built in 1915. It was listed on the National Register of Historic Places in 1987. The county seat is Wichita, the most populous city in the state.",
+    "question": "What Carnegie library building located in the most populous city in Kansas was built in 1915, and listed on the National Register of Historic Places in 1987?",
+    "answer": "The 1915 Carnegie Library in Wichita.",
+    "true_label": 1,
+    "predicted_label": 0,
+    "overlap_score": 1.0
+  },
+  {
+    "test_row": 189,
+    "evidence": "Broken Bells is an American indie rock band composed of artist-producer Brian Burton (better known as Danger Mouse) and James Mercer, the lead vocalist and guitarist for the indie rock band The Shins.Cast are an English rock band from Liverpool, formed in 1992 by John Power (vocals, guitar) and Peter Wilkinson (backing vocals, bass) after Power left The La's and Wilkinson's former band Shack had split.",
+    "question": "Are both Broken Bells and Cast considered rock bands?",
+    "answer": "yes",
+    "true_label": 0,
+    "predicted_label": 1,
+    "overlap_score": 0.0
+  },
+  {
+    "test_row": 287,
+    "evidence": "Apple Inc. is an American multinational technology company headquartered in Cupertino, California that designs, develops, and sells consumer electronics, computer software, and online services.Vertex Pharmaceuticals is an American Pharmaceutical company based in Boston, Massachusetts.",
+    "question": "Are the American based Apple Inc. and Vertex Pharmaceuticals companies headquartered in the same city?",
+    "answer": "no",
+    "true_label": 0,
+    "predicted_label": 1,
+    "overlap_score": 0.0
+  },
+  {
+    "test_row": 515,
+    "evidence": "Time is an American weekly news magazine published in New York City.The Christian Science Sentinel (originally the \"Christian Science Weekly\") is a magazine published by the Christian Science Publishing Society based in Boston, Massachusetts.",
+    "question": "Are Time and the Christian Science Sentinel both magazines?",
+    "answer": "yes",
+    "true_label": 0,
+    "predicted_label": 1,
+    "overlap_score": 0.0
+  },
+  {
+    "test_row": 542,
+    "evidence": "The Presbyterian University College, Ghana is a partially private & public university located at Abetifi-Kwahu in the Eastern Region of Ghana.Abetifi is a small town in south Ghana and is the capital of Kwahu East district, a district in the Eastern Region of south Ghana.",
+    "question": "In the capital of what district is The Presbyterian University College, Ghana?",
+    "answer": "The Presbyterian University College, Ghana is located in the capital of Abetifi-Kwahu.",
+    "true_label": 1,
+    "predicted_label": 0,
+    "overlap_score": 1.0
+  },
+  {
+    "test_row": 577,
+    "evidence": "Adam Wade Gontier (born May 25, 1978) is a Canadian singer, songwriter and musician.Cheryl Elizabeth Gamble (born June 13, 1970), better known by her stage name Coko, also known as Cheryl Clemons, is an American R&B recording artist and television personality.",
+    "question": "Are Adam Gontier and Coko of the same nationality?",
+    "answer": "no",
+    "true_label": 0,
+    "predicted_label": 1,
+    "overlap_score": 0.0
+  },
+  {
+    "test_row": 1329,
+    "evidence": " Upon its completion the taller west tower will extend 995 ft up to its roof and will be one of the tallest buildings in New York City and the world.The Singer Building or Singer Tower, at Liberty Street and Broadway in Lower Manhattan's Financial District, in the U.S. state of New York, was a 47-story office building completed in 1908 as the headquarters of the Singer Manufacturing Company.",
+    "question": "Are Manhattan West and Singer Building both projects in New York?",
+    "answer": "yes",
+    "true_label": 0,
+    "predicted_label": 1,
+    "overlap_score": 0.0
+  },
+  {
+    "test_row": 1397,
+    "evidence": "Lysiloma is a genus of flowering plants in the legume family, Fabaceae.Peltophorum is a genus of 5–15 species of flowering plants in the family Fabaceae, subfamily Caesalpinioideae. The species are medium-sized to large trees growing up to 15–25 m (rarely 50 m) tall.",
+    "question": "Are both Lysiloma and Peltophorum large tree species?",
+    "answer": "no",
+    "true_label": 0,
+    "predicted_label": 1,
+    "overlap_score": 0.0
+  },
+  {
+    "test_row": 1582,
+    "evidence": "In addition to the Beatles' films \"A Hard Day's Night\" (1964), \"Help!\" (1965), \"Magical Mystery Tour\" (1967), \"Yellow Submarine\" (1968) and \"Let It Be\" (1970), Ringo Starr also acted in films such as \"Candy\" (1968), \"The Magic Christian\" (1969, alongside Peter Sellers), \"Blindman\" (1971), \"Son of Dracula\" (1974) and \"Caveman\" (1981).The Magic Christian is a 1969 British satirical black comedy film directed by Joseph McGrath and starring Peter Sellers and Ringo Starr, with appearances by John Cleese, Graham Chapman, Raquel Welch, Spike Milligan, Christopher Lee, Richard Attenborough and Roman Polanski.",
+    "question": "Who is the director of the movie \"The Magic Christian\" in which Peter Sellers was acted?",
+    "answer": "Roman Polanski directed \"The Magic Christian\".",
+    "true_label": 1,
+    "predicted_label": 0,
+    "overlap_score": 1.0
+  }
+]

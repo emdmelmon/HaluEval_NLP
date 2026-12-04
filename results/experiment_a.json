@@ -1,0 +1,79 @@
+{
+  "experiment": "A - Word Overlap",
+  "settings": {
+    "threshold_steps": 100,
+    "num_error_samples": 10
+  },
+  "best_threshold": 0.98,
+  "validation": {
+    "examples": 2000,
+    "accuracy": 0.94,
+    "macro_f1": 0.94,
+    "per_class": {
+      "non-hallucinated (0)": {
+        "precision": 0.94,
+        "recall": 0.94,
+        "f1": 0.94,
+        "support": 1000
+      },
+      "hallucinated (1)": {
+        "precision": 0.94,
+        "recall": 0.94,
+        "f1": 0.94,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_columns_predicted": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          940,
+          60
+        ],
+        [
+          60,
+          940
+        ]
+      ]
+    }
+  },
+  "test": {
+    "examples": 2000,
+    "accuracy": 0.9385,
+    "macro_f1": 0.9385,
+    "per_class": {
+      "non-hallucinated (0)": {
+        "precision": 0.9355,
+        "recall": 0.942,
+        "f1": 0.9387,
+        "support": 1000
+      },
+      "hallucinated (1)": {
+        "precision": 0.9416,
+        "recall": 0.935,
+        "f1": 0.9383,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_columns_predicted": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          942,
+          58
+        ],
+        [
+          65,
+          935
+        ]
+      ]
+    }
+  },
+  "total_test_errors": 123
+}

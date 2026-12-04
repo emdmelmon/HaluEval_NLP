@@ -1,8 +1,15 @@
 import json
 import re
 from pathlib import Path
+from random import Random
 
-from sklearn.metrics import accuracy_score, f1_score
+from sklearn.metrics import f1_score
+
+from evaluation import evaluate, load_config, save_results
+
+project_dir = Path(__file__).parent
+config = load_config()
+settings = config["word_overlap"]
 
 
 def tokenize(text):
@@ -19,11 +26,12 @@ def overlap_score(evidence, answer):
     return len(answer_words & evidence_words) / len(answer_words)
 
 
-validation_path = Path(__file__).parent / "data_clean" / "validation.jsonl"
+def load_examples(split):
+    with (project_dir / "data_clean" / f"{split}.jsonl").open(encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
 
-with validation_path.open(encoding="utf-8") as file:
-    examples = [json.loads(line) for line in file if line.strip()]
 
+examples = load_examples("validation")
 labels = [example["label"] for example in examples]
 scores = [
     overlap_score(example["evidence"], example["answer"])
@@ -34,9 +42,10 @@ best_f1 = -1.0
 best_threshold = 0.0
 best_predictions = []
 
-# Try thresholds from 0.00 to 1.00 on validation data.
-for step in range(101):
-    threshold = step / 100
+# Try thresholds from 0.00 to 1.00 on validation data only.
+steps = settings["threshold_steps"]
+for step in range(steps + 1):
+    threshold = step / steps
     predictions = [int(score < threshold) for score in scores]
     macro_f1 = f1_score(labels, predictions, average="macro")
 
@@ -45,28 +54,19 @@ for step in range(101):
         best_threshold = threshold
         best_predictions = predictions
 
-print(f"Validation examples: {len(labels):,}")
-print(f"Best threshold: {best_threshold:.2f}")
-print(f"Validation accuracy: {accuracy_score(labels, best_predictions):.4f}")
-print(f"Validation Macro-F1: {best_f1:.4f}")
+print(f"Best threshold (chosen on validation): {best_threshold:.2f}")
+validation = evaluate("Validation", labels, best_predictions)
 
-test_path = validation_path.with_name("test.jsonl")
-
-with test_path.open(encoding="utf-8") as file:
-    test_examples = [json.loads(line) for line in file if line.strip()]
-
+# Apply the validation-selected threshold to the test set without changing it.
+test_examples = load_examples("test")
 test_labels = [example["label"] for example in test_examples]
 test_predictions = [
-    int(overlap_score(example["evidence"], example["answer"]) < 0.98)
+    int(overlap_score(example["evidence"], example["answer"]) < best_threshold)
     for example in test_examples
 ]
 
-print(f"\nTest examples: {len(test_labels):,}")
-print(f"Test accuracy: {accuracy_score(test_labels, test_predictions):.4f}")
-print(f"Test Macro-F1: {f1_score(test_labels, test_predictions, average='macro'):.4f}")
-
-
-from random import Random
+print()
+test = evaluate("Test", test_labels, test_predictions)
 
 errors = []
 
@@ -86,10 +86,21 @@ for row, (example, prediction) in enumerate(
             ),
         })
 
-selected = Random(42).sample(errors, k=min(10, len(errors)))
+save_results("experiment_a.json", {
+    "experiment": "A - Word Overlap",
+    "settings": settings,
+    "best_threshold": best_threshold,
+    "validation": validation,
+    "test": test,
+    "total_test_errors": len(errors),
+})
+
+selected = Random(config["seed"]).sample(
+    errors, k=min(settings["num_error_samples"], len(errors))
+)
 selected.sort(key=lambda case: case["test_row"])
 
-output_path = Path(__file__).with_name("word_overlap_errors.json")
+output_path = project_dir / "word_overlap_errors.json"
 with output_path.open("w", encoding="utf-8") as file:
     json.dump(selected, file, ensure_ascii=False, indent=2)
 

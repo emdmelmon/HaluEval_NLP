@@ -1,0 +1,82 @@
+{
+  "experiment": "C - Unigram + Bigram TF-IDF + Logistic Regression",
+  "settings": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_iter": 1000,
+    "model_file": "model_c.joblib"
+  },
+  "vocabulary_size": 303636,
+  "validation": {
+    "examples": 2000,
+    "accuracy": 0.627,
+    "macro_f1": 0.6265,
+    "per_class": {
+      "non-hallucinated (0)": {
+        "precision": 0.6366,
+        "recall": 0.592,
+        "f1": 0.6135,
+        "support": 1000
+      },
+      "hallucinated (1)": {
+        "precision": 0.6187,
+        "recall": 0.662,
+        "f1": 0.6396,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_columns_predicted": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          592,
+          408
+        ],
+        [
+          338,
+          662
+        ]
+      ]
+    }
+  },
+  "test": {
+    "examples": 2000,
+    "accuracy": 0.633,
+    "macro_f1": 0.6327,
+    "per_class": {
+      "non-hallucinated (0)": {
+        "precision": 0.6406,
+        "recall": 0.606,
+        "f1": 0.6228,
+        "support": 1000
+      },
+      "hallucinated (1)": {
+        "precision": 0.6262,
+        "recall": 0.66,
+        "f1": 0.6426,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_columns_predicted": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          606,
+          394
+        ],
+        [
+          340,
+          660
+        ]
+      ]
+    }
+  }
+}

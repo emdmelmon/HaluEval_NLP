@@ -15,5 +15,3 @@ credentials.json
 /data/
 /data_clean/
 *.joblib
-/word_overlap_errors.json
-/new_input_results.json

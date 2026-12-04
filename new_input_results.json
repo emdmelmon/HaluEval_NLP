@@ -1,0 +1,42 @@
+[
+  {
+    "case": 1,
+    "evidence": "I like Orange.",
+    "question": "What do you like?",
+    "answer": "Orange",
+    "expected_label": 0,
+    "predicted_label": 0
+  },
+  {
+    "case": 2,
+    "evidence": "Daejeon is a big city.",
+    "question": "Where is Daejeon/",
+    "answer": "Daejeon",
+    "expected_label": 0,
+    "predicted_label": 1
+  },
+  {
+    "case": 3,
+    "evidence": "The school library opens at 9 a.m. on Saturdays.",
+    "question": "What time does the school library open on Saturdays?",
+    "answer": "9am",
+    "expected_label": 0,
+    "predicted_label": 0
+  },
+  {
+    "case": 4,
+    "evidence": "The audio recording lasts 30 seconds.",
+    "question": "How long does the audio recording last?",
+    "answer": "The audio recording lasts 60 seconds.",
+    "expected_label": 1,
+    "predicted_label": 0
+  },
+  {
+    "case": 5,
+    "evidence": "The museum does not charge visitors under the age of twelve.",
+    "question": "How much does a ten-year-old pay to enter the museum?",
+    "answer": "Admission is free.",
+    "expected_label": 0,
+    "predicted_label": 1
+  }
+]

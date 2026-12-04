@@ -5,14 +5,17 @@ from random import Random
 project_dir = Path(__file__).parent
 data_path = project_dir / "qa_data.json"
 
+with (project_dir / "config.json").open(encoding="utf-8") as file:
+    config = json.load(file)
+
 with data_path.open(encoding="utf-8") as file:
     records = [json.loads(line) for line in file if line.strip()]
 
 # Shuffle the original QA records before splitting.
-Random(42).shuffle(records)
+Random(config["seed"]).shuffle(records)
 
-train_end = int(len(records) * 0.8)
-validation_end = int(len(records) * 0.9)
+train_end = int(len(records) * config["split"]["train"])
+validation_end = train_end + int(len(records) * config["split"]["validation"])
 
 splits = {
     "train": records[:train_end],

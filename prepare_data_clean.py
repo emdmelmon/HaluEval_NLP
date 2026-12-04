@@ -6,6 +6,9 @@ from random import Random
 project_dir = Path(__file__).parent
 fields = ("knowledge", "question", "right_answer", "hallucinated_answer")
 
+with (project_dir / "config.json").open(encoding="utf-8") as file:
+    config = json.load(file)
+
 
 def normalize(text):
     return " ".join(text.casefold().split())
@@ -58,11 +61,11 @@ for index, record in enumerate(records):
     groups[find_group(index)].append(record)
 
 shuffled_groups = list(groups.values())
-Random(42).shuffle(shuffled_groups)
+Random(config["seed"]).shuffle(shuffled_groups)
 
 splits = {"train": [], "validation": [], "test": []}
-train_target = int(len(records) * 0.8)
-validation_target = int(len(records) * 0.1)
+train_target = int(len(records) * config["split"]["train"])
+validation_target = int(len(records) * config["split"]["validation"])
 
 for group in shuffled_groups:
     if len(splits["train"]) < train_target:

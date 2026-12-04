@@ -22,7 +22,13 @@ train_examples = load_examples("train")
 validation_examples = load_examples("validation")
 train_texts = [input_text(example) for example in train_examples]
 
-vectorizer = TfidfVectorizer(ngram_range=(1, 1), min_df=1)
+with (project_dir / "config.json").open(encoding="utf-8") as file:
+    vocab_config = json.load(file)["vocab"]
+
+vectorizer = TfidfVectorizer(
+    ngram_range=tuple(vocab_config["ngram_range"]),
+    min_df=vocab_config["min_df"],
+)
 analyze = vectorizer.build_analyzer()
 
 token_counts = Counter(
